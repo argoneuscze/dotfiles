@@ -116,6 +116,7 @@
     ;; Open
     "o" (cons "Open" (make-sparse-keymap))
     "oe" 'my/eshell-other-window
+    "ov" 'vterm-other-window
     ;; Find
     "f" (cons "Find" (make-sparse-keymap))
     "ff" 'find-file
@@ -290,6 +291,13 @@
   :config
   (when (or (daemonp) (display-graphic-p))
     (exec-path-from-shell-initialize)))
+
+;; Shell
+(use-package vterm
+  :if (and (functionp 'module-load)
+           (executable-find "cmake")
+           (executable-find "libtool")
+           (executable-find "cc")))
 
 ;; Editor
 (use-package treesit-auto
