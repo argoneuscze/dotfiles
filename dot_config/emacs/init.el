@@ -41,6 +41,11 @@
   (other-window 1)
   (eshell))
 
+(defun my/toggle-frame-decoration ()
+  "Toggles the window decoration."
+  (interactive)
+  (set-frame-parameter nil 'undecorated (not (frame-parameter nil 'undecorated))))
+
 ;; Evil mode
 (use-package evil
   :demand t
@@ -158,6 +163,7 @@
     "cf" 'my/format-buffer-smart
     ;; Toggle
     "t" (cons "Toggle" (make-sparse-keymap))
+    "td" 'my/toggle-frame-decoration
     ;; Dired
     "d" (cons "Dired" (make-sparse-keymap))
     "dd" 'dired
