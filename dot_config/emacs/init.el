@@ -238,6 +238,7 @@
   (scroll-bar-mode -1)
   :config
   ;; Appearance
+  (add-to-list 'default-frame-alist '(undecorated . t))
   (add-to-list 'default-frame-alist '(fullscreen . maximized))
   (set-face-attribute 'default nil :font "Hack Nerd Font Mono" :height 115)
   ;; Separate custom file
