@@ -8,7 +8,7 @@
 
 ## Installation
 
-- `chezmoi init`
+- `chezmoi init argoneuscze/dotfiles`
 - `chezmoi diff`
 - `chezmoi apply -v`
 
