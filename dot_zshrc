@@ -26,7 +26,7 @@ bindkey "^[[F" end-of-line
 bindkey "^[[3~" delete-char
 
 # default envvars
-export EDITOR=nvim
+export EDITOR=vim
 export PATH="$HOME/.local/bin:$PATH"
 
 # prompt
