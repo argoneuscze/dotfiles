@@ -6,7 +6,7 @@ configs; desktops get the GUI ones too.
 
 | | Every machine | Desktop only |
 | --- | --- | --- |
-| Configs | zsh, powerlevel10k, tmux, vim, nvim, btop | emacs, ghostty, mpv |
+| Configs | zsh, powerlevel10k, tmux, vim, btop | ghostty, mpv |
 | Extras | | Hack Nerd Font, Bibata cursor, Brave policies (needs sudo, skipped on SteamOS) |
 
 Only configs are installed, not the programs themselves. Configs for programs you don't have just sit there unused.
@@ -53,6 +53,5 @@ Settings for a single machine go in `~/.zshrc.local`, which isn't tracked.
 ## Notes
 
 - Prompt icons need a Nerd Font on the machine you're sitting at, not on the server
-- The nvim config needs Neovim 0.12+
 - Install separately on desktops: Noto Sans and Noto Serif (mpv subtitles use Noto Sans)
 - Cursor theme: Bibata-Modern-Ice, 24px

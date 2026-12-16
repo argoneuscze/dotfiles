@@ -6,7 +6,6 @@ README.md
 {{- $distro := dig "osRelease" "id" "" .chezmoi }}
 
 {{ if not $gui }}
-.config/emacs
 .config/ghostty
 .config/mpv
 .chezmoiscripts/font-cache.sh
