@@ -74,17 +74,8 @@ setopt hist_verify
 
 # init tools
 [ -f "$HOME/.cargo/env" ] && source "$HOME/.cargo/env"
-if (( $+commands[fzf] )); then
-  if fzf --zsh &>/dev/null; then
-    source <(fzf --zsh)
-  else
-    # fzf < 0.48 (e.g. Debian 12, Ubuntu 24.04) ships its zsh scripts as files instead
-    for f in /usr/share/doc/fzf/examples/{key-bindings,completion}.zsh; do
-      [[ -r $f ]] && source $f
-    done
-    unset f
-  fi
-fi
+# fzf < 0.48 (e.g. Debian 12, Ubuntu 24.04) has no --zsh, so use the files it ships instead
+(( $+commands[fzf] )) && eval "$(fzf --zsh 2>/dev/null || cat /usr/share/doc/fzf/examples/{key-bindings,completion}.zsh 2>/dev/null)"
 (( $+commands[zoxide] )) && eval "$(zoxide init zsh)"
 
 # nvm
