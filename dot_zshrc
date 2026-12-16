@@ -25,9 +25,16 @@ alias jcuf="journalctl --user -f -u"
 alias pm="podman"
 alias pmq="podman quadlet"
 
-# Fix HOME/END/DEL keys
+# vi keys, set explicitly because zsh otherwise guesses from $EDITOR at startup
+bindkey -v
+bindkey "^?" backward-delete-char                  # backspace past where insert mode started
+bindkey "^R" history-incremental-search-backward   # fzf replaces this if installed
+
+# Fix HOME/END/DEL keys (tmux sends the ~ variants of HOME/END)
 bindkey "^[[H" beginning-of-line
 bindkey "^[[F" end-of-line
+bindkey "^[[1~" beginning-of-line
+bindkey "^[[4~" end-of-line
 bindkey "^[[3~" delete-char
 
 # default envvars
@@ -50,7 +57,6 @@ setopt hist_ignore_all_dups
 setopt hist_ignore_space
 setopt hist_reduce_blanks
 setopt hist_verify
-setopt correct
 
 # init tools
 [ -f "$HOME/.cargo/env" ] && source "$HOME/.cargo/env"
