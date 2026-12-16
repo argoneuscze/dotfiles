@@ -48,12 +48,6 @@ nnoremap <C-S-l> <C-w>L
 nnoremap <C-S-j> <C-w>J
 nnoremap <C-S-k> <C-w>K
 
-" Disable arrows
-nnoremap <left> :echo "Use h to move left"<CR>
-nnoremap <right> :echo "Use l to move right"<CR>
-nnoremap <up> :echo "Use k to move up"<CR>
-nnoremap <down> :echo "Use j to move down"<CR>
-
 " Black hole register
 nnoremap <leader>d "_d
 vnoremap <leader>d "_d
