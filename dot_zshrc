@@ -54,6 +54,7 @@ bindkey "^[[3~" delete-char
 # default envvars
 export EDITOR=vim
 export PATH="$HOME/.local/bin:$PATH"
+[[ -d ~/.luarocks/bin ]] && export PATH="$HOME/.luarocks/bin:$PATH"   # luarocks install --local
 
 # prompt
 [[ -r ~/.local/share/powerlevel10k/powerlevel10k.zsh-theme ]] && source ~/.local/share/powerlevel10k/powerlevel10k.zsh-theme
