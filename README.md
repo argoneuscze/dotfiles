@@ -45,6 +45,8 @@ To see the changes before they happen, leave out `--apply`, then run `~/.local/b
 | Pull and apply the latest | `chezmoi update` |
 | Preview pending changes | `chezmoi diff` |
 | Edit a config | `chezmoi edit --apply ~/.zshrc` |
+| Apply changes made in the repo | `chezmoi apply` |
+| Keep an edit made directly to `~/.zshrc` | `chezmoi re-add ~/.zshrc` |
 | Go to the repo to commit | `chezmoi cd` |
 | Change the desktop answer | `chezmoi init --prompt && chezmoi apply` |
 
