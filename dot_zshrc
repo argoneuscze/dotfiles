@@ -37,7 +37,7 @@ alias dcl="docker compose logs -f"
 # git
 alias gs="git status -sb"
 alias gd="git diff"
-alias gl="git log --oneline --graph -20"
+alias gl="git log --graph --date=relative --pretty='%C(auto)%h %C(blue)%ad %C(green)%an%C(auto)%d %s' -20"
 
 # vi keys, set explicitly because zsh otherwise guesses from $EDITOR at startup
 bindkey -v
