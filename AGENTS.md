@@ -13,7 +13,7 @@ Everything is headless unless gated. Each machine answers one question at `chezm
 
 ## chezmoi gotchas
 
-- `.chezmoiignore.tmpl` matches target names: `run_once_debloat-brave.sh` is ignored as `.chezmoiscripts/debloat-brave.sh`. A wrong name fails silently.
+- `.chezmoiignore.tmpl` matches target names: `run_once_after_debloat-brave.sh` is ignored as `.chezmoiscripts/debloat-brave.sh`. A wrong name fails silently.
 - Any new root file without a leading dot gets installed into `~`. Repo-only files like this one belong in `.chezmoiignore.tmpl`.
 - Removing a file from the repo leaves the copy on each machine. Tell the owner which paths to delete.
 - Editing a `run_once_` script makes it run again on every machine it applies to, so keep scripts idempotent.
