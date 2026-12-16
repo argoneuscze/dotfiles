@@ -1,0 +1,5 @@
+{{- /* Asked once per machine, on `chezmoi init`. Defaults to yes if a desktop session is installed. */ -}}
+{{- $hasDesktop := or (stat "/usr/share/wayland-sessions") (stat "/usr/share/xsessions") | not | not -}}
+{{- $gui := promptBoolOnce . "gui" "Install desktop stuff (fonts, cursor, ghostty, mpv, emacs, brave)" $hasDesktop -}}
+[data]
+    gui = {{ $gui }}

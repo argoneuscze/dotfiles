@@ -1,10 +1,17 @@
-{{ $os := lower (include "/etc/os-release") }}
-{{ if (or
-    (contains "steamos" $os)
-) }}
-.chezmoiscripts/run_once_debloat-brave.sh
-{{ end }}
-
+AGENTS.md
 README.md
 
+{{- /* Patterns match target names, so scripts are listed without their run_once_/run_onchange_ prefix. */}}
+{{- $gui := dig "gui" false . }}
+{{- $distro := dig "osRelease" "id" "" .chezmoi }}
 
+{{ if not $gui }}
+.config/emacs
+.config/ghostty
+.config/mpv
+.chezmoiscripts/font-cache.sh
+{{ end }}
+
+{{ if or (not $gui) (eq $distro "steamos") }}
+.chezmoiscripts/debloat-brave.sh
+{{ end }}

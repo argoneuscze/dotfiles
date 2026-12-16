@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+set -euo pipefail
 
 POLICY_DIR="/etc/brave/policies/managed"
 POLICY_FILE="$POLICY_DIR/brave_debloat.json"
@@ -16,7 +17,7 @@ sudo tee "$POLICY_FILE" > /dev/null <<EOF
   "BraveWalletDisabled": true,
   "BraveVPNDisabled": true,
   "BraveAIChatEnabled": false,
-  "BraveNewsEnabled": true,
+  "BraveNewsEnabled": false,
   "BraveTalkDisabled": true,
   "BravePlaylistEnabled": false,
   "BraveWebDiscoveryEnabled": false,
