@@ -9,7 +9,10 @@ if [[ -n $TERM ]] && (( $+commands[infocmp] )) && ! infocmp "$TERM" &>/dev/null;
 fi
 
 # aliases
+alias ls="ls --color=auto"
 alias ll="ls -alF --color=auto"
+alias grep="grep --color=auto"
+alias ..="cd .."
 
 # systemd
 alias sc="systemctl"
@@ -24,6 +27,17 @@ alias jcuf="journalctl --user -f -u"
 # podman
 alias pm="podman"
 alias pmq="podman quadlet"
+
+# docker
+alias dc="docker compose"
+alias dcu="docker compose up -d"
+alias dcd="docker compose down"
+alias dcl="docker compose logs -f"
+
+# git
+alias gs="git status -sb"
+alias gd="git diff"
+alias gl="git log --oneline --graph -20"
 
 # vi keys, set explicitly because zsh otherwise guesses from $EDITOR at startup
 bindkey -v
