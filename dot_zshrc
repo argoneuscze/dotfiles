@@ -34,6 +34,12 @@ alias dcu="docker compose up -d"
 alias dcd="docker compose down"
 alias dcl="docker compose logs -f"
 
+# tmux
+alias ta='tmux attach -t'
+alias tl='tmux ls'
+alias tn='tmux new -s'
+alias tk='tmux kill-session -t'
+
 # git
 alias gs="git status -sb"
 alias gd="git diff"
