@@ -7,7 +7,7 @@ configs; desktops get the GUI ones too.
 | | Every machine | Desktop only |
 | --- | --- | --- |
 | Configs | zsh, powerlevel10k, tmux, vim, btop | ghostty, mpv |
-| Extras | | Hack Nerd Font, Bibata cursor, Brave policies (needs sudo, skipped on SteamOS) |
+| Extras | tmux plugins (save and restore sessions) | Hack Nerd Font, Bibata cursor, Brave policies (needs sudo, skipped on SteamOS) |
 
 Only configs are installed, not the programs themselves. Configs for programs you don't have just sit there unused.
 
@@ -47,6 +47,7 @@ To see the changes before they happen, leave out `--apply`, then run `~/.local/b
 | Edit a config | `chezmoi edit --apply ~/.zshrc` |
 | Apply changes made in the repo | `chezmoi apply` |
 | Keep an edit made directly to `~/.zshrc` | `chezmoi re-add ~/.zshrc` |
+| Update the tmux plugins and prompt theme | `chezmoi apply --refresh-externals` |
 | Go to the repo to commit | `chezmoi cd` |
 | Change the desktop answer | `chezmoi init --prompt && chezmoi apply` |
 
@@ -57,3 +58,10 @@ Settings for a single machine go in `~/.zshrc.local`, which isn't tracked.
 - Prompt icons need a Nerd Font on the machine you're sitting at, not on the server
 - Install separately on desktops: Noto Sans and Noto Serif (mpv subtitles use Noto Sans)
 - Cursor theme: Bibata-Modern-Ice, 24px
+- In tmux, `prefix` is `Ctrl-b`. Sessions are saved every 5 minutes while tmux is open on screen, and
+  `prefix + Ctrl-s` saves right away
+- After a reboot, run plain `tmux` first, not `tn`. The saved sessions come back within a few seconds, and
+  `prefix + s` picks one. If they don't, which can happen on slow machines, press `prefix + Ctrl-r` right away,
+  before the next save replaces them
+- The same goes for closing the last session, because that stops tmux too
+- Claude isn't restarted in restored panes. Run `claude --continue` there

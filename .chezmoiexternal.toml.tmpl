@@ -3,6 +3,18 @@
     url = "https://github.com/romkatv/powerlevel10k.git"
     exact = true
     clone.args = ["--depth=1"]
+[".tmux/plugins/tpm"]
+    type = "git-repo"
+    url = "https://github.com/tmux-plugins/tpm.git"
+    clone.args = ["--depth=1"]
+[".tmux/plugins/tmux-resurrect"]
+    type = "git-repo"
+    url = "https://github.com/tmux-plugins/tmux-resurrect.git"
+    clone.args = ["--depth=1"]
+[".tmux/plugins/tmux-continuum"]
+    type = "git-repo"
+    url = "https://github.com/tmux-plugins/tmux-continuum.git"
+    clone.args = ["--depth=1"]
 {{ if dig "gui" false . }}
 [".local/share/fonts/HackNerd"]
     type = "archive"

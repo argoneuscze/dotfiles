@@ -65,6 +65,9 @@ export PATH="$HOME/.local/bin:$PATH"
 # prompt
 [[ -r ~/.local/share/powerlevel10k/powerlevel10k.zsh-theme ]] && source ~/.local/share/powerlevel10k/powerlevel10k.zsh-theme
 
+# terminal title: the folder, with the machine over SSH. tmux-resurrect restores untitled panes in the wrong folder
+precmd() { print -Pn "\e]2;${SSH_CONNECTION:+%m:}%~\a" }
+
 # Zsh settings
 autoload -Uz compinit && compinit
 
