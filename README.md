@@ -60,8 +60,8 @@ Settings for a single machine go in `~/.zshrc.local`, which isn't tracked.
 - Cursor theme: Bibata-Modern-Ice, 24px
 - In tmux, `prefix` is `Ctrl-b`. Sessions are saved every 5 minutes while tmux is open on screen, and
   `prefix + Ctrl-s` saves right away
-- After a reboot, run plain `tmux` first, not `tn`. The saved sessions come back within a few seconds, and
-  `prefix + s` picks one. If they don't, which can happen on slow machines, press `prefix + Ctrl-r` right away,
-  before the next save replaces them
+- After a reboot, run plain `tmux` first, not `tn`, and wait a few seconds before typing, because the restore
+  replaces the first pane. `prefix + s` then picks a session. If they aren't back, press `prefix + Ctrl-r` right
+  away, before the next save replaces them
 - The same goes for closing the last session, because that stops tmux too
 - Claude isn't restarted in restored panes. Run `claude --continue` there
